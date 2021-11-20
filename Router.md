@@ -1,5 +1,13 @@
 The Router class is used for the frameworks routing.
 
+### Methods
+* Import(Type classType);
+* Import(Action<Request, Response> method);
+* Static(string path);
+
+### Events
+* middleware
+
 ### Example
 ```cs
 using WebBeaver;
@@ -14,6 +22,17 @@ class Program
 		// Create a new router that uses our webserver
 		Router router = new Router(server);
 
+                // All static file requests will go to the 'public' folder
+		router.Static("public"); 
+
+                // Add a middleware to for example check if we have a token in the url
+		router.middleware += (req, res) =>
+		{
+			// Continue the request if we have a token in the url query
+			if (req.Query.ContainsKey("Token")) return true;
+			return false; // Stop the request
+		};
+
 		// Import routes
 		router.Import(HelloWorld);
 		router.Import(typeof(ExampleController));	// Import all methods with a Route attribute form class
@@ -23,16 +42,16 @@ class Program
 	[Route("/")]
 	static void HelloWorld(Request req, Response res)
 	{
-		res.Send("text/html", "<b>Hello world</b>");
+		res.SendFile("/view/index.html");
 	}
 }
 class ExampleController
 {
-	[Route("POST", "/")]
+	[Route("/")]
 	static void GetServerData(Request req, Response res)
 	{
 		res.Send("text/json", "{ \"name\": \"Example server\"}");
 	}
 }
 
-``
+```

@@ -25,6 +25,15 @@ class Program
                 // All static file requests will go to the 'public' folder
 		router.Static("public"); 
 
+                // Will log request exceptions to the log folder within the project/dll folder
+		router.Log(Http.rootDirectory + "/logs");
+
+                // Redirect requests to 500 page if there is an error
+		router.onRequestError += (req, res) =>
+		{
+				res.SendFile("/view/500.html");
+		};
+
                 // Add a middleware to for example check if we have a token in the url
 		router.middleware += (req, res) =>
 		{

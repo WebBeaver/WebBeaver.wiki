@@ -2,6 +2,7 @@ The Router class is used for the frameworks routing.
 
 ### Methods
 * Import(Type classType);
+* Import<Class>();
 * Import(Action<Request, Response> method);
 * Static(string path);
 
@@ -44,7 +45,8 @@ class Program
 
 		// Import routes
 		router.Import(HelloWorld);
-		router.Import(typeof(ExampleController));	// Import all methods with a Route attribute form class
+		router.Import<ExampleController>();// Import all methods with a Route attribute form class                
+                //router.Import(typeof<ExampleController>()) // Same as Import<ExampleController>()
 
 		server.Start();
 	}

@@ -1,4 +1,3 @@
-# Security Information
 In this wiki document we will help you secure your WebBeaver site.
 
 ## Https

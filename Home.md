@@ -1,5 +1,3 @@
-Want to play or create mods? Or do you want to contribute to tModLoader perhaps?
-
 Click the text that applies to you.
 
 ### [I am a **developer**](https://webbeaver.github.io/WebBeaverDocs/) (Create webserver)
